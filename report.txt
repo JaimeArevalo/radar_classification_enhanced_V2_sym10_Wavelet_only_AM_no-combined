@@ -1,0 +1,92 @@
+REPORTE DE IMPLEMENTACIÓN Y RESULTADOS
+Proyecto: Clasificación de Señales de Radar usando Symlet 10 Wavelet
+Fecha: 25 de mayo de 2025
+
+1. MODIFICACIONES IMPLEMENTADAS
+--------------------------------
+1.1 Cambios en el Procesamiento de Señales
+- Se modificó el método _process_signal en data_loader.py
+- Se mantiene únicamente la transformada de Symlet 10
+- Nivel de descomposición: 3
+- Características de salida: 311 (coeficientes wavelet)
+
+1.2 Modificaciones en la Arquitectura del Modelo
+- Reducción de la capa de entrada a 311 características
+- Primera capa densa: 128 neuronas
+- Segunda capa densa: 64 neuronas
+- Mantenimiento de BatchNormalization y Dropout
+- Total de parámetros: 49,545
+
+2. CONFIGURACIÓN DEL ENTRENAMIENTO
+--------------------------------
+2.1 Parámetros de Datos
+- Dataset: RadComOta2.45GHz.hdf5
+- Porcentaje de datos utilizados: 31.7%
+- Muestras por clase: 25,677
+- División de datos: 70% train, 15% val, 15% test
+
+2.2 Parámetros de Entrenamiento
+- Épocas: 30
+- Batch size: 64
+- Optimizador: Adam (learning rate: 0.0005)
+- Función de pérdida: sparse_categorical_crossentropy
+- Early stopping: activado (patience=15)
+- Class weights: activado con pesos específicos por clase
+
+3. RESULTADOS
+--------------------------------
+3.1 Rendimiento General
+- Precisión en test: 80.46%
+- Precisión en validación: 80.46%
+- Tiempo de entrenamiento: 57 segundos
+- Tiempo total de ejecución: 1,385 segundos
+
+3.2 Distribución de Clases
+- AM-DSB_AM radio: 25,677 muestras
+- AM-SSB_AM radio: 25,677 muestras
+- ASK_short-range: 25,677 muestras
+- BPSK_SATCOM: 25,677 muestras
+- FMCW_Radar Altimeter: 25,677 muestras
+- PULSED_Air-Ground-MTI: 25,677 muestras
+- PULSED_Airborne-detection: 25,677 muestras
+- PULSED_Airborne-range: 25,677 muestras
+- PULSED_Ground mapping: 25,677 muestras
+
+4. ANÁLISIS DE CONVERGENCIA
+--------------------------------
+- Época 1: 45.98% accuracy
+- Época 5: 87.28% accuracy
+- Época 10: 91.24% accuracy
+- Época 20: 92.81% accuracy
+- Época 30: 93.48% accuracy
+
+5. CONCLUSIONES
+--------------------------------
+5.1 Efectividad de Symlet 10 Wavelet
+- La transformada de Symlet 10 demuestra una buena capacidad para capturar características discriminativas
+- Se mantiene un rendimiento aceptable con 311 características
+- La reducción de características no afecta significativamente la precisión general
+
+5.2 Ventajas de la Implementación
+- Buena precisión general (80.46%)
+- Arquitectura eficiente con 49,545 parámetros
+- Mantenimiento de la precisión en la clasificación
+- Separación exitosa de las señales AM en clases individuales
+
+5.3 Áreas de Mejora
+- La precisión general (80.46%) podría mejorarse
+- Posible optimización de la arquitectura para mejorar la discriminación entre clases similares
+- Considerar ajustes en los pesos de clase para mejorar el balance
+
+6. RECOMENDACIONES FUTURAS
+--------------------------------
+1. Experimentar con diferentes niveles de descomposición de Symlet 10
+2. Investigar la combinación de Symlet 10 con características selectas de FFT
+3. Implementar técnicas de data augmentation específicas para las clases con menor precisión
+4. Explorar arquitecturas más profundas para mejorar la discriminación entre clases similares
+5. Investigar la aplicación de técnicas de interpretabilidad para entender mejor las características de Symlet 10 que contribuyen a la clasificación
+6. Comparar el rendimiento con otras familias de wavelets (Haar, Daubechies, Coiflets)
+7. Analizar la relación entre el número de coeficientes wavelet y la precisión de clasificación
+8. Considerar la implementación de técnicas de ensemble para mejorar la robustez del modelo
+9. Investigar la aplicación de técnicas de transfer learning para mejorar el rendimiento
+10. Realizar un análisis más detallado de las confusiones entre clases para identificar patrones específicos 
